@@ -1,0 +1,12 @@
+# Derlenmiş Java dosyaları
+*.class
+bin/
+out/
+
+# Kişisel editör ayarları
+.vscode/
+.idea/
+
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
