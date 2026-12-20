@@ -25,12 +25,16 @@ public class WordQueue {
     Parameters: c - candidate to add to the end
     Returns: nothing
 
-    ! This method is similiar to addLast from the lectures, literally just renamed
+    ! This method is similar to addLast from the lectures, literally just renamed
 
     Pseudocode:
+    create a new node with c (it only has the node.data which is type Candidate, its node.next is null by default).
+    if the queue is empty, head = new node
+    otherwise, connect the tail to the new node
+    tail = new node
 
     */
-   
+
     void enqueue(Candidate c) {
         Node node = new Node(c); // create a new node with the data c, no next node
 
@@ -51,7 +55,7 @@ public class WordQueue {
     Parameters: none
     Returns: Candidate - the first candidate, null if the queue is empty
 
-    removes the first node, and returns it value.
+    removes the first node, and returns its value.
     the returned value is type Candidate, and it will return a Node's data variable.
 
     Pseudocode:
