@@ -32,7 +32,7 @@ public class BinarySearchLookup implements Lookup {
 
     binary search uses 3 integers:
     low, mid and high. these use INDEXES rather than normal numbers, thats why we set
-    high as sortedWords.length, i also initialized the mid variable inside the method body
+    high as sortedWords.length - 1, i also initialized the mid variable inside the method body
     rather than the loop just because, it will always update itself until we have a match.
     if we dont have a match, the low <= high condition will be false and the code returns 0
     which means we didnt find the word.
