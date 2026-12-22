@@ -99,8 +99,8 @@ Time complexity: O(n) -> n = number of characters in the file
         String line = reader.readLine(); // read first line
 
         while(line != null){ // while the file still has lines
-            line = line.toLowerCase(); // normally Cat and cat is both true, but in java they are not equal. so to check if its written right, we make all letters lowercase
-
+            // update: changed toLowerCase() to (java.util.Locale.ENGLISH) because my computers language was turkish so I becomes ı and the words become wrong
+            line = line.toLowerCase(java.util.Locale.ENGLISH); // normally Cat and cat is both true, but in java they are not equal. so to check if its written right, we make all letters lowercase
             int colon = line.indexOf(':'); // index of ':', -1 if there is no ':'
 
             if(colon != -1){ // if there is :

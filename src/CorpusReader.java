@@ -70,7 +70,8 @@ public class CorpusReader {
     start != -1 → I am currently inside a word (where 'start' represents the index of the word's first character).
     */
     private static void addWords(String line, HashTable table) {
-        line = line.toLowerCase();
+        // update (Hamza): changed toLowerCase() to (java.util.Locale.ENGLISH), reason is in TestSetReader
+        line = line.toLowerCase(java.util.Locale.ENGLISH);
         int start = -1; // start index of the current word, -1 = not inside a word
         for (int i = 0; i < line.length(); i++) {
             //It takes a single character from the i-th position of the text (String)

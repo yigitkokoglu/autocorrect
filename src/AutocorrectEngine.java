@@ -19,7 +19,8 @@ public class AutocorrectEngine {
     static Candidate[] suggest(String word, int k, int maxDist, Lookup lookup) {
 
         // Words in the table are lowercase, so we make the input lowercase too
-        String lower = word.toLowerCase();
+        // update (Hamza): changed toLowerCase() to (java.util.Locale.ENGLISH), reason is in TestSetReader
+        String lower = word.toLowerCase(java.util.Locale.ENGLISH);
 
         Candidate[] candidates = CandidateGenerator.generate(lower, maxDist, lookup);
 
