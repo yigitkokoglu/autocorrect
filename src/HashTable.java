@@ -1,21 +1,19 @@
-/*  Author: Elif Bilge Girgin
+/*
+Author: Elif Bilge Girgin
 
-    Collisions are resolved with separate chaining: every bucket is a linked list.
+Our own hash table for storing words and their counts.
+If two words go to the same bucket, they are kept in a linked list
+in that bucket (chaining).
 
-    The same class is used for three jobs:
-        1. counting word frequencies in big.txt  -> increment(word)
-        2. checking if a candidate is a real word -> get(word) / isThere(word)
-        3. the "Seen" set of candidate generation -> add(word)
- 
-    Hash function (from the handout):
-        h(w) = (w0*31^(n-1) + w1*31^(n-2) + ... + w(n-1)) mod M
-        computed with Horner's rule: h = (31*h + w_i) mod M.
-        Example: hash("cat") = 98262 when M = 100003.
+We use this class in three places:
+1. counting the words in big.txt -> increment(word)
+2. checking if a candidate is a real word -> get(word), isThere(word)
+3. remembering the strings we already saw in candidate generation -> add(word)
 
-    Time complexity (n keys, M buckets, load factor a = n / M):
-    put / get / isThere / increment / add: O(1 + a) on average,
-    O(n) in the worst case (every key in the same bucket).
+The hash function is the one from the handout (31 and mod M).
+Example: hash("dog") = 99644 when M = 100003.
 */
+
 //our own table for quickly storing and finding words and their counts.
 public class HashTable {
 
@@ -24,7 +22,6 @@ public class HashTable {
     //the prime 100003 was chosen because taking mod with a prime spreads the words more evenly across the buckets
     //this makes it run faster (the instructor also recommended this)
 
-    //One element of a chain.
     private static class Node {
     //a single link (node) in the chain. Words that fall into the same bucket are connected to each other through these nodes (linked list)
         String key; //the word itself
@@ -38,7 +35,6 @@ public class HashTable {
         }
     }
 
-    // A (key, num) pair, used to copy the table into other structures.
     public static class WordCount { //used to give out how many times a word appears
         private final String key; //the word -- cannot be accessed or changed from outside
         private final int num; //its count -- cannot be accessed or changed from outside
@@ -90,11 +86,7 @@ public class HashTable {
         h = (31 * h + c) mod M
         return h
     */
-    /*
-        Horner's rule:
-        We take "mod M" at every step, so h is always smaller
-        than M and 31 * h + char fits in a long without overflow.
-    */
+   
     //the part where we turn the word into a bucket number
     //Return value: integer h (bucket index )
     int hash(String key) {
@@ -105,11 +97,12 @@ public class HashTable {
         return (int) h; //bucket number
 
         //Example:
-        //"cat" (c=99,a=97,t=116)
-        //c : h= 31.0 + 99 = 99
-        //a : h=31.99 + 97 = 3166
-        // t : h=31.3166 + 116 = 98262 (same result even after taking mod 100003)
-        // goes to bucket[98262]
+        //"dog" (d=100,o=111,g=103)
+        //d : h = 31 * 0 + 100 = 100
+        //o : h = 31 * 100 + 111 = 3211
+        //g : h = 31 * 3211 + 103 = 99644 (same result even after taking mod 100003)
+        //goes to bucket[99644]
+        
     }
 
     /*
@@ -221,12 +214,7 @@ public class HashTable {
         add a new node (key, 1) to the front of its bucket
         return true
     */
-    /*
-        Hash-set use:
-            Adds the key if it is new.
-            Returns true if it was added, false if it was already there (a duplicated).
-        This needs only one search, instead of isThere() + put(). (make them together)
-    */
+
     //the add method uses the table like a "seen set".
     //Return value:
     //if the word already exists, it returns false without adding anything (we found a duplicate word)
