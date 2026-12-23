@@ -319,6 +319,6 @@ public class Benchmark {
     Returns: String - number with 2 digits after the dot
     */
     private static String format(double number) {
-        return String.format("%.2f", number);
+        return String.format(java.util.Locale.ENGLISH, "%.2f", number); // update (Hamza): added java.util.Locale.ENGLISH because my turkish computer writes 0,29 and the csv file breaks with the comma
     }
 }

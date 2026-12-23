@@ -139,9 +139,9 @@ public class AutocorrectGui {
         }
 
         if(suggestions[0].distance == 0) { // the word is already correct
-            bestLabel.setText("  Correct word: " + suggestions[0].word.toUpperCase());
+            bestLabel.setText("  Correct word: " + suggestions[0].word.toUpperCase(java.util.Locale.ENGLISH)); // update (Hamza): changed toUpperCase() to (java.util.Locale.ENGLISH), reason is in TestSetReader
         } else {
-            bestLabel.setText("  Did you mean: " + suggestions[0].word.toUpperCase());
+            bestLabel.setText("  Did you mean: " + suggestions[0].word.toUpperCase(java.util.Locale.ENGLISH)); // update (Hamza): changed toUpperCase() to (java.util.Locale.ENGLISH), reason is in TestSetReader
         }
 
         String others = "";
