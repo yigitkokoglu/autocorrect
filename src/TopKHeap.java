@@ -18,7 +18,8 @@ public class TopKHeap {
     Returns: nothing (constructor)
 
     Pseudocode:
-    TODO
+    create an empty array of length k
+    set size to 0
     */
     TopKHeap(int k) {
         heap = new Candidate[k]; // not to confuse things, heap.length = k, not size, size is the amount of candidates
@@ -31,7 +32,14 @@ public class TopKHeap {
     Returns: nothing
 
     Pseudocode:
-    TODO
+    if the heap is not full:
+    put c at the end of the array
+    increase size
+    move c up to its correct place
+    else if c is better than the root (the worst one kept):
+    replace the root with c
+    move c down to its correct place
+    otherwise ignore c
     */
     void add(Candidate c) {
         if(size < heap.length) {
@@ -51,7 +59,13 @@ public class TopKHeap {
     Returns: Candidate[] - suggestions from best to worst (empties the heap)
 
     Pseudocode:
-    TODO
+    create a result array of length size
+    for i from the last index of result down to 0:
+    put the root (the worst remaining) into result[i]
+    decrease size
+    move the last candidate to the root and clear its old place
+    move the new root down to its correct place
+    return result
     */
     Candidate[] getSorted() {
         Candidate[] result = new Candidate[size];
@@ -66,6 +80,18 @@ public class TopKHeap {
         return result;
     }
 
+    /*
+    moveUp
+    Parameters: i - index of the candidate to move up
+    Returns: nothing
+
+    Pseudocode:
+    while i is not the root:
+    find the parent of i
+    if the parent is not better than the candidate at i, stop
+    swap them
+    set i to the parent
+    */
     private void moveUp(int i) {
         while(i > 0) {
             int parent = (i - 1) / 2;
@@ -78,6 +104,18 @@ public class TopKHeap {
         }
     }
 
+    /*
+    moveDown
+    Parameters: i - index of the candidate to move down
+    Returns: nothing
+
+    Pseudocode:
+    while i has at least one child:
+    find the worse of its children
+    if the candidate at i is not better than that child, stop
+    swap them
+    set i to that child
+    */
     private void moveDown(int i) {
         while((2 * i) + 1 < size) { 
             int left = 2 * i + 1;
@@ -94,19 +132,25 @@ public class TopKHeap {
                         
             } 
                 
-            swap(i, worse); // and if our condition isnt mep (the if above) we continue and swap them
-            i = worse; // and update k's value
+            swap(i, worse); // and if our condition isnt met (the if above) we continue and swap them
+            i = worse; // and update i's value
         }
     }
 
+    /*
+    swap
+    Parameters: i, j - indexes of the two candidates to swap
+    Returns: nothing
+
+    Pseudocode:
+    keep heap[i] in a temporary variable
+    put heap[j] into heap[i]
+    put the temporary value into heap[j]
+    */
     private void swap(int i, int j) {
         Candidate temp = heap[i];
         heap[i] = heap[j];
         heap[j] = temp;
     }
-
-
-
-
 
 }
