@@ -85,7 +85,6 @@ public class AutocorrectGui {
         JLabel timeLabel = new JLabel("  Execution time: ");
 
         frame.add(bestLabel);
-        frame.add(new JLabel("  Definition: ...")); // placeholder until Definitions is done
         frame.add(othersLabel);
         frame.add(timeLabel);
 
