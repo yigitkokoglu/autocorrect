@@ -5,7 +5,7 @@ import java.io.PrintWriter;
 Author: Yagiz Tuylu
 
 Tests linear, binary and hash lookup, and compares heap with full sort.
-Writes the results to results.csv.
+Writes the results to results.txt.
 */
 public class Benchmark {
 
@@ -33,7 +33,7 @@ public class Benchmark {
     Create the three lookup methods
     Test all of them with distance 1 and 2
     Compare heap and full sort
-    Write the results to results.csv
+    Write the results to results.txt
     */
 
     public static void main(String[] args) throws IOException {
@@ -60,7 +60,7 @@ public class Benchmark {
 
         warmUp(sets[0], linear, binary, hash);
 
-        PrintWriter out = new PrintWriter("results.csv");
+        PrintWriter out = new PrintWriter("results.txt");
 
         writeTableInfo(out, table, freqs, loadTime, sortTime);
 
@@ -85,12 +85,12 @@ public class Benchmark {
         compareHeapAndSort(out, sets[0], hash);
 
         out.close();
-        System.out.println("Done, the results are in results.csv");
+        System.out.println("Done, the results are in results.txt");
     }
 
     /*
     writeTableInfo
-    Parameters: out - results.csv, table - words of big.txt, freqs - frequencies,
+    Parameters: out - results.txt, table - words of big.txt, freqs - frequencies,
     loadTime - time of reading big.txt, sortTime - time of sorting the words
     Returns: nothing
 
@@ -142,11 +142,11 @@ public class Benchmark {
 
     /*
     testMethod
-    Parameters: out - results.csv, setName - name of the test file, rows - {wrong, correct} words,
+    Parameters: out - results.txt, setName - name of the test file, rows - {wrong, correct} words,
     methodName - name of the method, lookup - search method, maxDist - 1 or 2, count - how many words we test
     Returns: nothing
 
-    Tests one method and writes one line to results.csv.
+    Tests one method and writes one line to results.txt.
 
     We run generate two times:
     First with EmptyLookup, this is only the generating time
@@ -218,7 +218,7 @@ public class Benchmark {
 
     /*
     compareHeapAndSort
-    Parameters: out - results.csv, rows - test words, lookup - search method
+    Parameters: out - results.txt, rows - test words, lookup - search method
     Returns: nothing
 
     Pseudocode:
@@ -294,7 +294,7 @@ public class Benchmark {
 
     /*
     write
-    Parameters: out - results.csv, line - text to write
+    Parameters: out - results.txt, line - text to write
     Returns: nothing
 
     Writes the line to the file and to the terminal.
@@ -319,6 +319,6 @@ public class Benchmark {
     Returns: String - number with 2 digits after the dot
     */
     private static String format(double number) {
-        return String.format(java.util.Locale.ENGLISH, "%.2f", number); // update (Hamza): added java.util.Locale.ENGLISH because my turkish computer writes 0,29 and the csv file breaks with the comma
+        return String.format(java.util.Locale.ENGLISH, "%.2f", number); // update (Hamza): added java.util.Locale.ENGLISH because my turkish computer writes 0,29 and the txt file breaks with the comma
     }
 }
