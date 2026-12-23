@@ -60,7 +60,7 @@ public class CorpusReader {
 
     /*
     addWords method:
-        Purpose of addWorks: Scan a line of text from left to right in a single pass,
+        Purpose of addWords: Scan a line of text from left to right in a single pass,
         extract the groups of characters (words), and store them in a hash table.
     Parameters: line - one line of the file, table - where the words are counted
     Returns: nothing (void)

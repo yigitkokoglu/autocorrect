@@ -1,10 +1,10 @@
-/*  Author: Bilge 
+/*  Author: Elif Bilge Girgin
 
     Collisions are resolved with separate chaining: every bucket is a linked list.
 
     The same class is used for three jobs:
         1. counting word frequencies in big.txt  -> increment(word)
-        2. checking if a candidate is a real word -> get(word) / contains(word)
+        2. checking if a candidate is a real word -> get(word) / isThere(word)
         3. the "Seen" set of candidate generation -> add(word)
  
     Hash function (from the handout):
@@ -13,7 +13,7 @@
         Example: hash("cat") = 98262 when M = 100003.
 
     Time complexity (n keys, M buckets, load factor a = n / M):
-    put / get / contains / increment / add: O(1 + a) on average,
+    put / get / isThere / increment / add: O(1 + a) on average,
     O(n) in the worst case (every key in the same bucket).
 */
 //our own table for quickly storing and finding words and their counts.
@@ -79,6 +79,18 @@ public class HashTable {
     }
 
     /*
+        hash
+        Parameters: key - the word
+        Returns: int - the bucket index h, between 0 and M - 1
+        Time complexity: O(L), L = length of the word
+
+        Pseudocode:
+        h = 0
+        for each character c of key:
+        h = (31 * h + c) mod M
+        return h
+    */
+    /*
         Horner's rule:
         We take "mod M" at every step, so h is always smaller
         than M and 31 * h + char fits in a long without overflow.
@@ -100,6 +112,19 @@ public class HashTable {
         // goes to bucket[98262]
     }
 
+    /*
+        findNode
+        Parameters: key - the word we are looking for
+        Returns: Node - the node that holds key, or null if key is not in the table
+        Time complexity: O(1 + a) on average, O(n) in the worst case
+
+        Pseudocode:
+        current = head of bucket hash(key)
+        while current is not null:
+        if current.key equals key, return current
+        current = current.next
+        return null
+    */
     //Walks the chain of the key's bucket. Returns the node, or null if not found.
     //Return value: node
     private Node findNode(String key) { //function that finds the word in the table
@@ -121,6 +146,17 @@ public class HashTable {
         size++;
     }
 
+    /*
+        put
+        Parameters: key - the word, num - the number to store for it
+        Returns: nothing
+        Time complexity: O(1 + a) on average, O(n) in the worst case
+
+        Pseudocode:
+        node = findNode(key)
+        if node is not null, node.num = num
+        otherwise add a new node (key, num) to the front of its bucket
+    */
     //Inserts the pair, or changes the num if the key already exists.
     //Return value: none - void function
     public void put(String key, int num) {
@@ -148,6 +184,19 @@ public class HashTable {
         return findNode(key) != null;
     }
 
+    /*
+        increment
+        Parameters: key - the word that was read from the text
+        Returns: nothing
+        Time complexity: O(1 + a) on average for one word, O(n) in the worst case.
+        Called once for every word of big.txt, so building the table is O(N)
+        on average (N = total number of words in the file).
+
+        Pseudocode:
+        node = findNode(key)
+        if node is not null, node.num = node.num + 1
+        otherwise add a new node (key, 1) to the front of its bucket
+    */
     // Word counting: adds 1 to the key's num, or inserts it with num 1.
     //Return value: none - void function
     public void increment(String key) { //word counting
@@ -161,10 +210,22 @@ public class HashTable {
     }
 
     /*
+        add
+        Parameters: key - the word to add to the "seen" set
+        Returns: boolean - true if the word was new and it was added,
+                 false if it was already there (a duplicate), nothing is added then
+        Time complexity: O(1 + a) on average, O(n) in the worst case
+
+        Pseudocode:
+        if findNode(key) is not null, return false
+        add a new node (key, 1) to the front of its bucket
+        return true
+    */
+    /*
         Hash-set use:
             Adds the key if it is new.
             Returns true if it was added, false if it was already there (a duplicated).
-        This needs only one search, instead of contains() + put(). (make them together)
+        This needs only one search, instead of isThere() + put(). (make them together)
     */
     //the add method uses the table like a "seen set".
     //Return value:
@@ -209,6 +270,20 @@ public class HashTable {
         return longest;
     }
 
+    /*
+        getEntries
+        Parameters: none
+        Returns: WordCount[] - all (word, num) pairs, length n, in no particular order
+        Time complexity: O(M + n) - every bucket is visited once, every node is copied once
+
+        Pseudocode:
+        entries = new WordCount array of length n, k = 0
+        for each bucket i from 0 to M - 1:
+        for each node in the chain of bucket i:
+        entries[k] = (node.key, node.num)
+        k = k + 1
+        return entries
+    */
     //Copies all pairs into an array (to build the linear / binary search arrays).
     //Return value: WordCount[] - a WordCount array containing all word + num pairs
     public WordCount[] getEntries() { //copies every word + num in the hash table together into a flat array.
@@ -227,7 +302,7 @@ public class HashTable {
 
     //Removes every key.
     //Return value: none - void
-    public void clear() { //we call the clear method so that if the lookup is built twice in HashLookup, old words are not added on top of each other.
+    public void clear() { //we call the clear method so that if the lookup is built twice in HashTableLookup, old words are not added on top of each other.
         for (int i = 0; i < capacity; i++) {
             buckets[i] = null;
         }
